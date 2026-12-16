@@ -1,0 +1,4 @@
+{{ define "main" }}
+<h1>{{ .Data.Singular | humanize }}: {{ .Title }}</h1>
+{{ partial "post-list.html" .RegularPages }}
+{{ end }}

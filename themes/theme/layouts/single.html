@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article>
+<h1>{{ .Title }}</h1>
+{{- if and .Date (eq .Section "posts") }}
+<p class="meta">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+{{- with .Params.categories }} &middot; {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $c | urlize }}/">{{ $c }}</a>{{ end }}{{ end }}
+</p>
+{{- end }}
+{{- if and .Params.toc .TableOfContents }}
+<details><summary>Contents</summary>{{ .TableOfContents }}</details>
+{{- end }}
+{{ .Content }}
+{{- if or .Params.tags (and .Lastmod (ne .Lastmod .Date)) }}
+<hr>
+<p class="meta">
+{{- with .Params.tags }}tags: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}{{ end }}
+{{- if and .Lastmod (ne .Lastmod .Date) }}{{ if .Params.tags }}<br>{{ end }}updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>{{ end }}
+</p>
+{{- end }}
+</article>
+{{ end }}

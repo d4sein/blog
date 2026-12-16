@@ -1,0 +1,10 @@
+{{- /* Adds width/height (no layout shift) and lazy-loads every image after the first. */ -}}
+{{- $src := .Destination -}}
+{{- $attrs := "" -}}
+{{- $file := path.Join "content" (strings.TrimPrefix "/" (path.Clean (strings.ReplaceRE `^(/\.\.)+` "" $src))) -}}
+{{- if and (not (strings.Contains $src "://")) (fileExists $file) -}}
+{{- with try (images.Config $file) -}}{{- with .Value -}}
+{{- $attrs = printf ` width="%d" height="%d"` .Width .Height -}}
+{{- end -}}{{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $attrs | safeHTMLAttr }}{{ if gt .Ordinal 0 }} loading="lazy"{{ end }} decoding="async">
