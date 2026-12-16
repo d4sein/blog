@@ -1,5 +1,5 @@
 baseURL = "https://dasein.dev/"
-languageCode = "en"
+locale = "en"
 DefaultContentLanguage = "en"
 enableInlineShortcodes = true
 enableEmoji = true
@@ -8,16 +8,11 @@ enableEmoji = true
 title = "dasein"
 author = "Willian Nascimento"
 
-theme = "theme"
-googleAnalytics = ""
+theme = "raw-e"
 
 [params]
-  lazyImage = true
-  enableMathJax = false # enable it in Front Matter
-  enableReadingTime = true
-  favicon = "favicon.ico"
+  # Per post: enableMathJax: true loads KaTeX, toc: true adds a table of contents.
   startyear = "2019"
-  showmonth = true
 
 [params.social]
   github = "https://github.com/d4sein/"
@@ -46,7 +41,6 @@ category = "categories"
 tag = "tags"
 
 # doc: https://gohugo.io/getting-started/configuration-markup#highlight
-# syntax style: https://xyproto.github.io/splash/docs/longer/all.html
 [markup]
   [markup.highlight]
     codeFences = true
@@ -55,6 +49,5 @@ tag = "tags"
     lineNoStart = 1
     lineNos = false
     lineNumbersInTable = true
-    noClasses = true
-    style = "dracula" # github, dracula, vim, monokai
+    noClasses = false # syntax colours come from the theme CSS (raw-e style.html)
     tabWidth = 4

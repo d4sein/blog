@@ -1,0 +1,20 @@
+<header>
+<nav>
+<span class="nav-left">
+<a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+{{- range site.Menus.main }}
+{{- if ne .URL "/" }}
+<a href="{{ .URL | relURL }}">{{ .Name | lower }}</a>
+{{- end }}
+{{- end }}
+</span>
+<span class="nav-right">
+{{- with site.Params.social.github }}
+<a href="{{ . }}" title="GitHub" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>
+{{- end }}
+{{- if site.Params.social.rss }}
+<a href="{{ "index.xml" | relURL }}" title="RSS" aria-label="RSS feed">{{ partial "icon.html" "rss" }}</a>
+{{- end }}
+</span>
+</nav>
+</header>
