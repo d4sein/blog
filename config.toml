@@ -8,7 +8,7 @@ enableEmoji = true
 title = "dasein"
 author = "Willian Nascimento"
 
-theme = "raw-e"
+theme = "theme"
 
 [params]
   # Per post: enableMathJax: true loads KaTeX, toc: true adds a table of contents.
@@ -49,5 +49,5 @@ tag = "tags"
     lineNoStart = 1
     lineNos = false
     lineNumbersInTable = true
-    noClasses = false # syntax colours come from the theme CSS (raw-e style.html)
+    noClasses = false # syntax colours come from the theme CSS (themes/theme style.html)
     tabWidth = 4
