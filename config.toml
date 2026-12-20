@@ -51,3 +51,5 @@ tag = "tags"
     lineNumbersInTable = true
     noClasses = false # syntax colours come from the theme CSS (themes/theme style.html)
     tabWidth = 4
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false # render-image.html adds the <p> itself, or a <figure> when the image has a title

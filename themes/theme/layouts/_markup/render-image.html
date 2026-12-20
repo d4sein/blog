@@ -7,4 +7,12 @@
 {{- $attrs = printf ` width="%d" height="%d"` .Width .Height -}}
 {{- end -}}{{- end -}}
 {{- end -}}
-<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $attrs | safeHTMLAttr }}{{ if gt .Ordinal 0 }} loading="lazy"{{ end }} decoding="async">
+{{- /* A standalone image with a title becomes a figure; the title is its caption. */ -}}
+{{- $img := printf `<img src="%s" alt="%s"%s%s decoding="async">` ($src | safeURL) (.PlainText | htmlEscape) $attrs (cond (gt .Ordinal 0) ` loading="lazy"` "") -}}
+{{- if and .IsBlock .Title -}}
+<figure>{{ $img | safeHTML }}<figcaption>{{ .Title | markdownify }}</figcaption></figure>
+{{- else if .IsBlock -}}
+<p>{{ $img | safeHTML }}</p>
+{{- else -}}
+{{ $img | safeHTML }}
+{{- end }}
