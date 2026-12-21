@@ -29,9 +29,9 @@ The trickiest part was handling the same data in different shapes. View types ho
 The trade-off: more data layers meant more types and mappers to keep in sync, even for simple features.
 
 ### Development process
-Stopping feature work for a rewrite was never an option, so I defined a process the team would follow from then on. New features were written in TypeScript on the new structure. Existing code was migrated whenever someone had to change it. Either way, every change shipped with new tests. This kept each step small and shippable on its own, and the codebase got a little safer with every release instead of waiting for a big-bang rewrite.
+Stopping feature work for a rewrite was never an option, so I defined a process the team would follow from then on. New features were written in TypeScript, and existing code was migrated whenever someone worked on it. Tests were also required when working on critical parts of the app. This kept development cycles small and we were able to ship more safely instead of all at once in a big-bang rewrite.
 
-I worked with the frontend team throughout the migration to define the project structure and how we'd apply DDD, and I made the final calls on those decisions.
+I worked with the frontend team throughout the migration to define the project structure and how we’d apply DDD, and I made the final call on those decisions.
 
 ### Results
 Escalated bugs dropped by around 85% in the 6 months after the first release, and because the migration happened incrementally, the roadmap never had to stop for it.
