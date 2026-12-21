@@ -1,7 +1,7 @@
 ---
 title: "Improving my product with GenAI - part I: MCP Server"
 date: 2026-12-16T03:06:42-03:00
-draft: false
+draft: draft
 ---
 
 ![Ruined arches of a Roman aqueduct across the countryside](/../imgs/Cole_Thomas_Aqueduct_near_Rome_1832.jpg "The ruined arches of the Aqua Claudia across the countryside. Thomas Cole, *Aqueduct near Rome*, 1832.")
